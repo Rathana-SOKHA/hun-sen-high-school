@@ -13,9 +13,8 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
   { label: "Academics", href: "/academics" },
-  { label: "Teachers", href: "/teachers" },
+  { label: "Achievements", href: "/achievements" },
   { label: "News", href: "/news" },
-  { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
@@ -172,6 +171,30 @@ export const galleryItems = [
   { image: galleryPhoto8, title: "A school community meeting", category: "Community" },
 ];
 
+export const achievementItems = [
+  {
+    image: galleryPhoto2.src,
+    category: "Student recognition",
+    title: "Celebrating student achievement",
+    description:
+      "A moment to recognise students’ dedication and celebrate the progress they make through learning.",
+  },
+  {
+    image: galleryPhoto3.src,
+    category: "Teamwork",
+    title: "Growing together on the field",
+    description:
+      "Taking part in sport gives students opportunities to practise teamwork, commitment, and school spirit.",
+  },
+  {
+    image: galleryPhoto1.src,
+    category: "Culture and community",
+    title: "Sharing Khmer culture",
+    description:
+      "Cultural celebrations bring students together to express and appreciate Khmer traditions.",
+  },
+];
+
 export const milestones = [
   {
     year: "2002",
@@ -255,6 +278,21 @@ export const pages = {
       ["School leadership", "Guiding the school's direction with a focus on student wellbeing and learning."],
       ["Dedicated teachers", "Planning engaging lessons and offering guidance throughout each school day."],
       ["Here to support", "Administrative and student-support staff help families stay connected to school life."],
+    ],
+  },
+  achievements: {
+    eyebrow: "Celebrating student success",
+    title: "Recognising effort, talent, and growth.",
+    description:
+      "Explore moments that celebrate learning, teamwork, and active participation in our school community.",
+    image: galleryPhoto2.src,
+    introTitle: "Every achievement begins with effort.",
+    intro:
+      "Achievement takes many forms, from dedication in the classroom to teamwork on the field and sharing Khmer culture. We celebrate students’ effort, participation, and growth.",
+    highlights: [
+      ["Learning and growth", "Recognising the effort students bring to their learning and personal progress."],
+      ["Teamwork", "Celebrating cooperation, commitment, and encouragement through school activities."],
+      ["Culture and community", "Valuing students’ participation in cultural events and the life of the school."],
     ],
   },
   news: {

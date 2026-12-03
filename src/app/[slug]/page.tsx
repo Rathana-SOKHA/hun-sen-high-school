@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { StaffDirectory } from "@/components/staff-directory";
-import { events, facilities, milestones, newsItems, pages, photos, programs, staffMembers } from "@/lib/site-data";
+import { achievementItems, events, facilities, milestones, newsItems, pages, photos, programs, staffMembers } from "@/lib/site-data";
 import galleryFooterImage from "@/assets/gallery/after-gallery.png";
 import schoolPrincipalImage from "@/assets/staffs/school-principle.png";
 
@@ -37,6 +37,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
   const isAcademics = slug === "academics";
   const isAbout = slug === "about";
   const isTeachers = slug === "teachers";
+  const isAchievements = slug === "achievements";
 
   return (
     <main className="inner-page">
@@ -145,6 +146,24 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               ].map(([title, description], index) => <article className="team-card" key={title}><span className="team-avatar" aria-hidden="true">{["✳", "ក", "⌘", "♡"][index]}</span><p className="eyebrow">Hun Sen Phnom Kravanh High School</p><h3>{title}</h3><p>{description}</p></article>)}
             </div>
             <p className="content-note">Staff names and portraits can be added with the school’s approval and each person’s permission.</p>
+          </section>
+        )}
+
+        {isAchievements && (
+          <section className="inner-feature-section">
+            <div className="section-heading"><div><p className="eyebrow">Moments to celebrate</p><h2>Progress, teamwork, and school spirit.</h2></div></div>
+            <div className="story-grid">
+              {achievementItems.map((item) => (
+                <article className="story-card" key={item.title}>
+                  <Image src={item.image} alt={item.title} width={900} height={600} unoptimized />
+                  <div className="story-copy">
+                    <p className="eyebrow">{item.category}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         )}
 

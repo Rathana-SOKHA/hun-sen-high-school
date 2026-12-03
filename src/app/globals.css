@@ -39,6 +39,7 @@ button { color: inherit; }
 .topbar-cta { color: #fff; background: #b38a3f; height: 100%; display: flex; align-items: center; padding: 0 18px; font-size: 9px; font-weight: 700; letter-spacing: .1em; transition: background .2s; }
 .topbar-cta:hover { background: #9c7530; }
 .topbar-cta span { margin-left: 9px; }
+.site-header { position: sticky; top: 0; z-index: 30; }
 .nav-wrap { position: relative; z-index: 20; background: rgba(255,255,255,.97); border-bottom: 1px solid rgba(30,48,102,.08); }
 .nav-inner { display: flex; align-items: center; height: 80px; gap: 22px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: var(--forest); }
