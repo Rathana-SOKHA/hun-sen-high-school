@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
 import { GalleryGrid } from "@/components/gallery-grid";
-import { events, facilities, milestones, newsItems, pages, photos, programs } from "@/lib/site-data";
+import { StaffDirectory } from "@/components/staff-directory";
+import { events, facilities, milestones, newsItems, pages, photos, programs, staffMembers } from "@/lib/site-data";
+import schoolPrincipalImage from "@/assets/staffs/school-principle.png";
 
 type PageSlug = keyof typeof pages;
 
@@ -103,6 +105,26 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                   </article>
                 ))}
               </div>
+            </section>
+
+            <section className="staff-section" aria-labelledby="staff-title">
+              <div className="section-heading staff-heading">
+                <div><p className="eyebrow">Meet our team</p><h2 id="staff-title">Our Staff</h2></div>
+                <Link href="/teachers" className="heading-action">Meet the team <span aria-hidden="true">↗</span></Link>
+              </div>
+              <div className="principal-row">
+                <article className="staff-card principal-card">
+                  <div className="staff-avatar principal-avatar">
+                    <Image src={schoolPrincipalImage} alt={staffMembers[0].name} width={100} height={100} unoptimized priority />
+                  </div>
+                  <div>
+                    <p className="staff-label">School Principal</p>
+                    <h3>{staffMembers[0].name}</h3>
+                    <p>{staffMembers[0].role}</p>
+                  </div>
+                </article>
+              </div>
+              <StaffDirectory />
             </section>
           </>
         )}

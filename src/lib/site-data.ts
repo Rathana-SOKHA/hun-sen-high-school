@@ -171,6 +171,17 @@ export const milestones = [
   },
 ];
 
+export const staffMembers = [
+  { name: "Ung Kanputheara", role: "School Leadership", initials: "SP" },
+  { name: "Chhom Chhavan", role: "Academic Administration", initials: "VP" },
+  { name: "Khmer Language", role: "Teacher", initials: "K" },
+  { name: "Khuoy Sophorn", role: "Teacher", initials: "M" },
+  { name: "Science", role: "Teacher", initials: "S" },
+  { name: "ណាក់ ចន្ត្រា", role: "Teacher", initials: "E" },
+  { name: "Social Studies", role: "Teacher", initials: "SS" },
+  { name: "Student Support", role: "Teacher", initials: "SS" },
+];
+
 export const pages = {
   about: {
     eyebrow: "Get to know us",

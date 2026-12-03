@@ -269,6 +269,41 @@ a:hover .arrow { transform: translate(2px,-2px); }
 .milestone p { max-width: 300px; margin: 0; color: #52637e; font-size: 12px; line-height: 1.75; }
 .milestone:nth-child(odd) p { margin-left: auto; }
 .milestones-section > .content-note { margin-top: 24px; }
+.staff-section { margin-top: 64px; padding-top: 39px; border-top: 1px solid var(--line); }
+.staff-heading { align-items: flex-end; }
+.principal-row { display: flex; justify-content: flex-start; margin-bottom: 24px; }
+.staff-directory-controls { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.staff-filter-list { display: flex; flex-wrap: wrap; gap: 9px; }
+.staff-filter { min-height: 40px; padding: 0 18px; border: 1px solid #e2eafe; color: var(--forest); background: white; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.staff-filter:hover { border-color: var(--forest); }
+.staff-filter.active { border-color: var(--forest); color: white; background: var(--forest); }
+.staff-filter-count { margin-left: 3px; opacity: .7; }
+.staff-search { display: flex; align-items: center; gap: 10px; width: min(100%, 280px); height: 40px; padding: 0 13px; border: 1px solid #e2eafe; color: #9aa5b5; background: white; }
+.staff-search svg { flex: 0 0 17px; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.staff-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 11px; }
+.staff-search input::placeholder { color: #9aa5b5; }
+.staff-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 14px; }
+.staff-grid { margin-top: 0; }
+.staff-card { min-height: 168px; padding: 20px; border: 1px solid var(--line); background: white; }
+.staff-card.teacher-profile-card { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; width: 100%; height: 190px; min-height: 0; padding: 14px; border-color: #e2eafe; background: white; text-align: center; }
+.staff-card.principal-card { grid-column: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; gap: 0; width: 100%; height: 190px; min-height: 0; padding: 14px; background: var(--forest); border-color: var(--forest); color: white; text-align: center; }
+.staff-avatar { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 14px; border-radius: 50%; color: var(--forest); background: #edf1f8; font-size: 14px; font-weight: 800; letter-spacing: .06em; }
+.staff-card.teacher-profile-card .staff-avatar { width: 78px; height: 78px; margin: 0 0 10px; }
+.staff-avatar-photo { position: relative; overflow: hidden; border: 3px solid #f3f5fa; box-shadow: 0 0 0 2px #dfe6f3; }
+.staff-avatar-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.principal-card .staff-avatar { flex: 0 0 78px; width: 78px; height: 78px; margin: 0 0 10px; color: white; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); font-size: 20px; }
+.principal-avatar { position: relative; overflow: hidden; }
+.principal-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.staff-card h3 { margin: 0 0 7px; color: var(--forest); font-family: var(--serif); font-size: 16px; font-weight: 700; }
+.staff-card.principal-card h3 { color: white; font-size: 18px; }
+.staff-card.teacher-profile-card h3 { color: var(--forest); }
+.staff-card > p, .staff-card div > p:last-child { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.staff-directory-empty { margin: 0; padding: 32px; border: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; }
+.principal-card .staff-label { margin: 0 0 5px; color: var(--gold-light); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.principal-card div > p:last-child { color: rgba(255,255,255,.68); }
+.principal-row .principal-card { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; width: min(100%, 620px); height: 190px; gap: 20px; padding: 16px; text-align: left; }
+.principal-row .principal-avatar { flex: 0 0 150px; width: 150px; height: 150px; margin: 0; border-radius: 0; }
+.principal-row .principal-card h3 { font-size: 21px; }
 .team-intro { max-width: 580px; margin: -7px 0 20px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
 .team-card { min-height: 200px; padding: 18px; border: 1px solid var(--line); background: white; }
@@ -347,6 +382,7 @@ a:hover .arrow { transform: translate(2px,-2px); }
 
 @media (max-width: 1050px) {
   .container { width: min(100% - 48px, 1160px); }
+  .staff-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .main-nav { gap: 15px; }
   .nav-link { font-size: 8px; letter-spacing: .07em; }
   .nav-inner { gap: 12px; }
@@ -398,6 +434,9 @@ a:hover .arrow { transform: translate(2px,-2px); }
   .milestone:nth-child(odd) .milestone-marker { right: -41px; }
   .milestone:nth-child(even) .milestone-marker { left: -41px; }
   .milestone time { font-size: 29px; }
+  .staff-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .staff-directory-controls { align-items: flex-start; }
+  .staff-search { width: min(100%, 240px); }
 }
 @media (max-width: 600px) {
   .container { width: calc(100% - 36px); }
@@ -502,6 +541,19 @@ a:hover .arrow { transform: translate(2px,-2px); }
   .milestone time { margin: 0 0 5px; font-size: 28px; }
   .milestone h3 { margin-bottom: 6px; font-size: 16px; }
   .milestone p { max-width: 100%; margin-left: 0 !important; font-size: 11px; }
+  .staff-section { margin-top: 48px; padding-top: 30px; }
+  .staff-heading { align-items: flex-start; }
+  .staff-grid { grid-template-columns: 1fr; gap: 9px; }
+  .staff-directory-controls { flex-direction: column; gap: 12px; }
+  .staff-search { width: 100%; }
+  .staff-card { min-height: 145px; }
+  .staff-card.teacher-profile-card { height: 170px; }
+  .staff-card.teacher-profile-card .staff-avatar { width: 68px; height: 68px; }
+  .staff-card.principal-card { grid-column: auto; height: 170px; }
+  .principal-card .staff-avatar { flex-basis: 68px; width: 68px; height: 68px; }
+  .principal-row .principal-card { height: 145px; gap: 14px; padding: 12px; }
+  .principal-row .principal-avatar { flex-basis: 110px; width: 110px; height: 110px; }
+  .principal-row .principal-card h3 { font-size: 17px; }
   .team-grid { gap: 9px; }
   .team-card { min-height: 190px; padding: 13px; }
   .team-card h3 { font-size: 14px; }
