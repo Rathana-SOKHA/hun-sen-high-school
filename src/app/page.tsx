@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { facilities, events, newsItems, photos, programs } from "@/lib/site-data";
+import { HeroSlideshow } from "@/components/hero-slideshow";
+import { annualAcademicStatistics, facilities, events, newsItems, photos, programs } from "@/lib/site-data";
 
 function Arrow({ light = false }: { light?: boolean }) {
   return <span className={light ? "arrow arrow-light" : "arrow"} aria-hidden="true">↗</span>;
@@ -22,7 +23,7 @@ export default function Home() {
   return (
     <main>
       <section className="hero">
-        <div className="hero-photo" style={{ backgroundImage: `url("${photos.campus}")` }} />
+        <HeroSlideshow />
         <div className="hero-shade" />
         <div className="container hero-content">
           <p className="hero-kicker"><span /> Hun Sen Phnom Kravanh High School · Pursat, Cambodia</p>
@@ -34,7 +35,6 @@ export default function Home() {
           </div>
           <div className="hero-note"><span className="hero-note-line" /> A close-knit school community in the heart of Pursat Province</div>
         </div>
-        <div className="hero-pagination"><span className="active" /><span /><span /></div>
       </section>
 
       <section className="feature-strip container" aria-label="What makes our school special">
@@ -60,6 +60,40 @@ export default function Home() {
               <div><strong>Every day</strong><span>A chance to<br />grow</span></div>
             </div>
             <Link href="/about" className="button button-green">More about our school <Arrow light /></Link>
+          </div>
+        </section>
+
+        <section className="annual-statistics" aria-labelledby="annual-statistics-title">
+          <div className="annual-statistics-heading">
+            <div>
+              <p className="eyebrow">Academic year {annualAcademicStatistics.academicYear}</p>
+              <h2 id="annual-statistics-title">Annual Academic Statistics</h2>
+              <p className="statistics-note">Illustrative example figures only; replace with verified school data.</p>
+            </div>
+          </div>
+          <div className="academic-stat-grid">
+            {annualAcademicStatistics.indicators.map((statistic, index) => (
+              <article className="academic-stat-card" key={statistic.label}>
+                <span className="academic-stat-index">0{index + 1}</span>
+                <strong>{statistic.value}</strong>
+                <span>{statistic.label}</span>
+              </article>
+            ))}
+          </div>
+          <div className="gender-statistics">
+            <div className="gender-statistics-heading">
+              <p className="eyebrow">Student population</p>
+              <h3>Students by Gender</h3>
+            </div>
+            <div className="gender-stat-grid">
+              {annualAcademicStatistics.studentsByGender.map((statistic, index) => (
+                <article className="gender-stat-card" key={statistic.label}>
+                  <span className={`gender-stat-indicator gender-stat-indicator-${index + 1}`} aria-hidden="true" />
+                  <span>{statistic.label}</span>
+                  <strong>{statistic.value}</strong>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

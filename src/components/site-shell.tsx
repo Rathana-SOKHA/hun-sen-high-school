@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
-import { navigation } from "@/lib/site-data";
+import { navigation, socialLinks } from "@/lib/site-data";
 import schoolLogo from "@/assets/school-logo.png";
 
 function Crest({ small = false }: { small?: boolean }) {
@@ -24,6 +24,44 @@ export function Brand({ footer = false }: { footer?: boolean }) {
         <span>HIGH SCHOOL</span>
       </span>
     </Link>
+  );
+}
+
+function SocialIcon({ platform }: { platform: string }) {
+  if (platform === "Facebook") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.019 4.388 11.018 10.125 11.879v-8.4H7.078v-3.479h3.047V9.424c0-3.016 1.792-4.688 4.533-4.688 1.312 0 2.686.235 2.686.235v2.953h-1.513c-1.491 0-1.957.929-1.957 1.882v2.26h3.328l-.532 3.479h-2.796v8.4C19.612 23.091 24 18.092 24 12.073Z" />
+      </svg>
+    );
+  }
+
+  if (platform === "TikTok") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.254V2h-3.28v13.67a2.896 2.896 0 0 1-2.888 2.875 2.896 2.896 0 0 1-2.888-2.875 2.896 2.896 0 0 1 2.888-2.875c.3 0 .594.046.87.131V9.58a6.48 6.48 0 0 0-.87-.06A6.17 6.17 0 0 0 3.48 15.67a6.17 6.17 0 0 0 6.171 6.149 6.17 6.17 0 0 0 6.171-6.149V8.69a8.01 8.01 0 0 0 4.68 1.5V6.93a4.86 4.86 0 0 1-.913-.244Z" />
+      </svg>
+    );
+  }
+
+  return null;
+}
+
+function SocialIconList({ className }: { className: string }) {
+  return (
+    <div className={className}>
+      {socialLinks.map((social) => (
+        social.href ? (
+          <a className="social-icon-link" href={social.href} key={social.label} target="_blank" rel="noreferrer" aria-label={`Visit our ${social.label} page`}>
+            <SocialIcon platform={social.label} />
+          </a>
+        ) : (
+          <span className="social-icon-link social-icon-link-pending" key={social.label} role="img" aria-label={`${social.label} link to be added`}>
+            <SocialIcon platform={social.label} />
+          </span>
+        )
+      ))}
+    </div>
   );
 }
 
@@ -57,7 +95,10 @@ export function Header() {
             <a href="mailto:info@phnomkravanhschool.edu.kh"><span aria-hidden="true">✉</span> info@phnomkravanhschool.edu.kh</a>
             <span className="topbar-location"><span aria-hidden="true">⌖</span> Phnom Kravanh, Pursat Province</span>
           </div>
-          <Link className="topbar-cta" href="/contact">VISIT OUR SCHOOL <span aria-hidden="true">↗</span></Link>
+          <div className="topbar-actions">
+            <SocialIconList className="topbar-social-links" />
+            <Link className="topbar-cta" href="/contact">VISIT OUR SCHOOL <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
       </div>
       <div className="nav-wrap">
@@ -126,6 +167,10 @@ export function Footer() {
         <div className="footer-about">
           <Brand footer />
           <p>Growing thoughtful learners and good neighbours in the heart of Phnom Kravanh.</p>
+          <div className="footer-social">
+            <h3>Follow us</h3>
+            <SocialIconList className="footer-social-links" />
+          </div>
         </div>
         <div className="footer-column">
           <h3>Explore</h3>

@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/contact-form";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { StaffDirectory } from "@/components/staff-directory";
 import { events, facilities, milestones, newsItems, pages, photos, programs, staffMembers } from "@/lib/site-data";
+import galleryFooterImage from "@/assets/gallery/after-gallery.png";
 import schoolPrincipalImage from "@/assets/staffs/school-principle.png";
 
 type PageSlug = keyof typeof pages;
@@ -52,10 +53,12 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <div className="container inner-body">
-        <section className="inner-intro">
-          <div className="inner-intro-heading"><p className="eyebrow">Hun Sen Phnom Kravanh High School</p><h2>{page.introTitle}</h2></div>
-          <p>{page.intro}</p>
-        </section>
+        {!isGallery && (
+          <section className="inner-intro">
+            <div className="inner-intro-heading"><p className="eyebrow">Hun Sen Phnom Kravanh High School</p><h2>{page.introTitle}</h2></div>
+            <p>{page.intro}</p>
+          </section>
+        )}
 
         {page.highlights.length > 0 && (
           <section className="values-grid" aria-label="Our approach">
@@ -169,7 +172,6 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           <section className="inner-feature-section">
             <div className="section-heading"><div><p className="eyebrow">A window into school life</p><h2>Moments worth remembering.</h2></div><span className="gallery-hint">Select a photo to take a closer look ↗</span></div>
             <GalleryGrid />
-            <p className="content-note">These are sample images. School-owned photos can be added here with the appropriate permissions.</p>
           </section>
         )}
 
@@ -187,7 +189,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {isGallery && <div className="gallery-aside" aria-hidden="true"><Image src={photos.campus} alt="" width={1500} height={500} unoptimized /><span>Phnom Kravanh · Growing together</span></div>}
+        {isGallery && <div className="gallery-aside" aria-hidden="true"><Image src={galleryFooterImage} alt="" /><span>Phnom Kravanh · Growing together</span></div>}
         {!isContact && <section className="inner-cta"><div><p className="eyebrow">Come be part of it</p><h2>There’s a place for you here.</h2></div><Link href="/contact" className="button button-gold">Get in touch <span aria-hidden="true">↗</span></Link></section>}
       </div>
     </main>

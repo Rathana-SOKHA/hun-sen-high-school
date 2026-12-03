@@ -1,5 +1,14 @@
 
 
+import galleryPhoto1 from "@/assets/gallery/gallery-1.png";
+import galleryPhoto2 from "@/assets/gallery/gallery-2.png";
+import galleryPhoto3 from "@/assets/gallery/gallery-3.png";
+import galleryPhoto4 from "@/assets/gallery/gallery-4.png";
+import galleryPhoto5 from "@/assets/gallery/gallery-5.png";
+import galleryPhoto6 from "@/assets/gallery/gallery-6.png";
+import galleryPhoto7 from "@/assets/gallery/glallery-7.png";
+import galleryPhoto8 from "@/assets/gallery/gallery-8.png";
+
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
@@ -9,6 +18,11 @@ export const navigation = [
   { label: "Events", href: "/events" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+];
+
+export const socialLinks = [
+  { label: "Facebook", href: "" },
+  { label: "TikTok", href: "" },
 ];
 
 export const photos = {
@@ -28,6 +42,21 @@ export const photos = {
     "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",
   activity:
     "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85",
+};
+
+export const annualAcademicStatistics = {
+  academicYear: "2024–2025",
+  indicators: [
+    { label: "Total Students", value: "1,248" },
+    { label: "Total Teachers", value: "48" },
+    { label: "Total Classes", value: "30" },
+    { label: "BAC II Grade A Students", value: "24" },
+    { label: "Graduation Rate", value: "96%" },
+  ],
+  studentsByGender: [
+    { label: "Male Students", value: "648" },
+    { label: "Female Students", value: "600" },
+  ],
 };
 
 export const programs = [
@@ -133,14 +162,14 @@ export const events = [
 ];
 
 export const galleryItems = [
-  { image: photos.campus, title: "A place to grow", category: "Campus" },
-  { image: photos.classroom, title: "Learning together", category: "Learning" },
-  { image: photos.science, title: "Questions and discovery", category: "Learning" },
-  { image: photos.sports, title: "Finding our team spirit", category: "Activities" },
-  { image: photos.library, title: "Time for a good book", category: "Campus" },
-  { image: photos.students, title: "Every day is a new beginning", category: "Community" },
-  { image: photos.reading, title: "Curious minds at work", category: "Learning" },
-  { image: photos.activity, title: "Making memories together", category: "Activities" },
+  { image: galleryPhoto1, title: "Celebrating Khmer culture", category: "Community" },
+  { image: galleryPhoto2, title: "Celebrating student achievement", category: "Achievements" },
+  { image: galleryPhoto3, title: "Team spirit on the field", category: "Activities" },
+  { image: galleryPhoto4, title: "Welcome to our school", category: "Campus" },
+  { image: galleryPhoto5, title: "A visit to our school", category: "Community" },
+  { image: galleryPhoto6, title: "Campus improvements underway", category: "Campus" },
+  { image: galleryPhoto7, title: "Covered student parking", category: "Campus" },
+  { image: galleryPhoto8, title: "A school community meeting", category: "Community" },
 ];
 
 export const milestones = [
@@ -172,12 +201,12 @@ export const milestones = [
 ];
 
 export const staffMembers = [
-  { name: "Ung Kanputheara", role: "School Leadership", initials: "SP" },
-  { name: "Chhom Chhavan", role: "Academic Administration", initials: "VP" },
+  { name: "Seng Vuth", role: "School Leadership", initials: "SP" },
+  { name: "Vuthy Sok", role: "Academic Administration", initials: "VP" },
   { name: "Khmer Language", role: "Teacher", initials: "K" },
-  { name: "Khuoy Sophorn", role: "Teacher", initials: "M" },
+  { name: "Mathematics", role: "Teacher", initials: "M" },
   { name: "Science", role: "Teacher", initials: "S" },
-  { name: "ណាក់ ចន្ត្រា", role: "Teacher", initials: "E" },
+  { name: "English", role: "Teacher", initials: "E" },
   { name: "Social Studies", role: "Teacher", initials: "SS" },
   { name: "Student Support", role: "Teacher", initials: "SS" },
 ];
