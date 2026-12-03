@@ -1,4 +1,4 @@
-# Phnom Kravanh High School
+# Hun Sen Phnom Kravanh High School
 
 A responsive school website built with Next.js App Router, TypeScript, and Tailwind CSS. The visual system is inspired by the supplied school reference: deep forest green, warm gold accents, editorial serif headings, campus photography, and clear, compact navigation.
 

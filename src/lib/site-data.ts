@@ -143,12 +143,40 @@ export const galleryItems = [
   { image: photos.activity, title: "Making memories together", category: "Activities" },
 ];
 
+export const milestones = [
+  {
+    year: "2002",
+    title: "School founded",
+    description: "The first step toward a community-focused school in Phnom Kravanh.",
+  },
+  {
+    year: "2008",
+    title: "Campus expansion",
+    description: "More classrooms and learning spaces opened for a growing student community.",
+  },
+  {
+    year: "2014",
+    title: "Learning strengthened",
+    description: "Programs and resources were expanded to support broader academic development.",
+  },
+  {
+    year: "2019",
+    title: "Community growth",
+    description: "Student activities and partnerships brought families closer to school life.",
+  },
+  {
+    year: "Today",
+    title: "Growing together",
+    description: "The school continues to prepare thoughtful, capable, and caring learners.",
+  },
+];
+
 export const pages = {
   about: {
     eyebrow: "Get to know us",
     title: "A school rooted in community, growing towards the future.",
     description:
-      "Phnom Kravanh High School is a place where young people are encouraged to ask questions, care for one another, and find the confidence to shape their own future.",
+      "Hun Sen Phnom Kravanh High School is a place where young people are encouraged to ask questions, care for one another, and find the confidence to shape their own future.",
     image: photos.campus,
     introTitle: "Every student deserves the chance to thrive.",
     intro:
@@ -193,7 +221,7 @@ export const pages = {
     eyebrow: "The school journal",
     title: "Good things are happening here.",
     description:
-      "Read the latest stories, classroom moments, and announcements from the Phnom Kravanh High School community.",
+      "Read the latest stories, classroom moments, and announcements from the Hun Sen Phnom Kravanh High School community.",
     image: photos.activity,
     introTitle: "Stories from our school community.",
     intro:
@@ -219,7 +247,7 @@ export const pages = {
     image: photos.students,
     introTitle: "A school day, seen through our eyes.",
     intro:
-      "Explore a collection of moments inspired by everyday school life at Phnom Kravanh High School.",
+      "Explore a collection of moments inspired by everyday school life at Hun Sen Phnom Kravanh High School.",
     highlights: [],
   },
   contact: {

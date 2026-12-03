@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
 import { GalleryGrid } from "@/components/gallery-grid";
-import { events, facilities, newsItems, pages, photos, programs } from "@/lib/site-data";
+import { events, facilities, milestones, newsItems, pages, photos, programs } from "@/lib/site-data";
 
 type PageSlug = keyof typeof pages;
 
@@ -51,7 +51,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
 
       <div className="container inner-body">
         <section className="inner-intro">
-          <div className="inner-intro-heading"><p className="eyebrow">Phnom Kravanh High School</p><h2>{page.introTitle}</h2></div>
+          <div className="inner-intro-heading"><p className="eyebrow">Hun Sen Phnom Kravanh High School</p><h2>{page.introTitle}</h2></div>
           <p>{page.intro}</p>
         </section>
 
@@ -80,10 +80,31 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
         )}
 
         {isAbout && (
-          <section className="school-story">
-            <div className="school-story-image"><Image src={photos.activity} alt="Students sharing a moment at school" width={1000} height={700} unoptimized /></div>
-            <div><p className="eyebrow">Our story</p><h2>Growing with Phnom Kravanh.</h2><p>Our school’s story is part of the wider story of the Phnom Kravanh community. Through changing times, generations of students and educators have shared the same hope: that every young person can learn, find their voice, and build a brighter future. We carry that commitment forward each day.</p><Link className="text-button" href="/contact">Meet our school community <span>→</span></Link></div>
-          </section>
+          <>
+            <section className="school-story">
+              <div className="school-story-image"><Image src={photos.activity} alt="Students sharing a moment at school" width={1000} height={700} unoptimized /></div>
+              <div><p className="eyebrow">Our story</p><h2>Growing with Phnom Kravanh.</h2><p>Our school’s story is part of the wider story of the Phnom Kravanh community. Through changing times, generations of students and educators have shared the same hope: that every young person can learn, find their voice, and build a brighter future. We carry that commitment forward each day.</p><Link className="text-button" href="/contact">Meet our school community <span>→</span></Link></div>
+            </section>
+
+            <section className="milestones-section" aria-labelledby="milestones-title">
+              <div className="section-heading milestones-heading">
+                <div><p className="eyebrow">Our journey</p><h2 id="milestones-title">Key milestones</h2></div>
+                <span className="milestones-range">2002 — Today</span>
+              </div>
+              <div className="milestones-timeline">
+                {milestones.map((milestone, index) => (
+                  <article className="milestone" key={milestone.year}>
+                    <div className="milestone-marker" aria-hidden="true">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <time>{milestone.year}</time>
+                    <h3>{milestone.title}</h3>
+                    <p>{milestone.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
         )}
 
         {isTeachers && (
@@ -96,7 +117,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
                 ["Khmer language educators", "Strengthening reading, writing, and a lasting connection to language and culture."],
                 ["Mathematics & science educators", "Encouraging students to investigate, reason carefully, and learn by doing."],
                 ["Student support & administration", "Keeping school life organised and helping families stay connected."],
-              ].map(([title, description], index) => <article className="team-card" key={title}><span className="team-avatar" aria-hidden="true">{["✳", "ក", "⌘", "♡"][index]}</span><p className="eyebrow">Phnom Kravanh High School</p><h3>{title}</h3><p>{description}</p></article>)}
+              ].map(([title, description], index) => <article className="team-card" key={title}><span className="team-avatar" aria-hidden="true">{["✳", "ក", "⌘", "♡"][index]}</span><p className="eyebrow">Hun Sen Phnom Kravanh High School</p><h3>{title}</h3><p>{description}</p></article>)}
             </div>
             <p className="content-note">Staff names and portraits can be added with the school’s approval and each person’s permission.</p>
           </section>
@@ -141,14 +162,6 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
               <p className="content-note">Contact details shown are placeholders; please verify them before publishing.</p>
             </div>
             <div className="contact-form-card"><h3>Send a message</h3><p>We’ll help get your question to the right person.</p><ContactForm /></div>
-          </section>
-        )}
-
-        {!isContact && !isNews && !isEvents && !isGallery && (
-          <section className="inner-quote">
-            <div className="quote-mark">“</div>
-            <blockquote>“The best learning happens when we feel safe enough to be curious, and supported enough to keep trying.”</blockquote>
-            <span>Our shared belief at Phnom Kravanh High School</span>
           </section>
         )}
 

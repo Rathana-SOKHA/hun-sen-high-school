@@ -25,8 +25,8 @@ export default function Home() {
         <div className="hero-photo" style={{ backgroundImage: `url("${photos.campus}")` }} />
         <div className="hero-shade" />
         <div className="container hero-content">
-          <p className="hero-kicker"><span /> Phnom Kravanh High School · Pursat, Cambodia</p>
-          <h1>Rooted in community.<br />Ready for <em>what’s next.</em></h1>
+          <p className="hero-kicker"><span /> Hun Sen Phnom Kravanh High School · Pursat, Cambodia</p>
+          <h1>Welcome to the Official Website<br />of Hun Sen Phnom Kravanh<br />High School</h1>
           <p className="hero-description">A place to learn with purpose, discover your strengths, and grow into the person you hope to be.</p>
           <div className="hero-actions">
             <Link href="/about" className="button button-gold">Discover our school <Arrow /></Link>
@@ -53,7 +53,7 @@ export default function Home() {
           <div className="welcome-copy">
             <p className="eyebrow">Welcome to Phnom Kravanh</p>
             <h2>A good education starts with belonging.</h2>
-            <p>At Phnom Kravanh High School, we believe young people do their best when they feel supported, challenged, and part of something bigger. We bring that belief to life in our classrooms and throughout our community.</p>
+            <p>At Hun Sen Phnom Kravanh High School, we believe young people do their best when they feel supported, challenged, and part of something bigger. We bring that belief to life in our classrooms and throughout our community.</p>
             <div className="school-stats">
               <div><strong>01</strong><span>Close-knit<br />community</span></div>
               <div><strong>Khmer</strong><span>Rooted in local<br />culture</span></div>

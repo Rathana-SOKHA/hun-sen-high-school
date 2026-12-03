@@ -1,29 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { navigation } from "@/lib/site-data";
+import schoolLogo from "@/assets/school-logo.png";
 
 function Crest({ small = false }: { small?: boolean }) {
   return (
     <span className={`crest ${small ? "crest-small" : ""}`} aria-hidden="true">
-      <svg viewBox="0 0 42 48" fill="none">
-        <path d="M5 5h32v22c0 8-7 13-16 17C12 40 5 35 5 27V5Z" fill="#0b4538" stroke="#d7ad52" strokeWidth="2" />
-        <path d="M10 10h22v16c0 6-5 10-11 13-6-3-11-7-11-13V10Z" fill="#f7f4ec" />
-        <path d="M12 27h18M15 22l6-9 6 9M21 13v14" stroke="#0b4538" strokeWidth="1.8" />
-        <circle cx="21" cy="31" r="2" fill="#c69a43" />
-      </svg>
+      <Image src={schoolLogo} alt="" width={48} height={48} priority={!small} />
     </span>
   );
 }
 
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
-    <Link href="/" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="Phnom Kravanh High School home">
+    <Link href="/" className={`brand ${footer ? "brand-footer" : ""}`} aria-label="Hun Sen Phnom Kravanh High School home">
       <Crest small={footer} />
       <span className="brand-copy">
-        <strong>PHNOM KRAVANH</strong>
+        <strong>HUN SEN PHNOM KRAVANH</strong>
         <span>HIGH SCHOOL</span>
       </span>
     </Link>
@@ -159,7 +156,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
-          <span>© 2026 Phnom Kravanh High School</span>
+          <span>© 2026 Hun Sen Phnom Kravanh High School</span>
           <span>Learning with purpose. Growing together.</span>
         </div>
       </div>
